@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<robot name="ads_dv" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Base link just for RViz -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <!-- Rough box placeholder; replace with real meshes later -->
+        <box size="4 2 1.5"/>
+      </geometry>
+      <origin xyz="0 0 0.75" rpy="0 0 0"/>
+      <material name="grey">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <!-- Optionally add sensors and wheels as URDF links/joints later -->
+</robot>

@@ -213,6 +213,86 @@ def generate_launch_description():
             )
     )
 
+    set_curve = GroupAction([
+        SetLaunchConfiguration(
+             name='x',
+             value='-25.0'
+        ),
+        SetLaunchConfiguration(
+            name='y',
+            value='0.0'
+        ),
+        SetLaunchConfiguration(
+             name='z',
+             value='0.0'
+        ),
+        SetLaunchConfiguration(
+            name='R',
+            value='0.0'
+        ),
+        SetLaunchConfiguration(
+             name='P',
+             value='0.0'
+        ),
+        SetLaunchConfiguration(
+            name='Y',
+            value='0.0'
+        ),
+        SetLaunchConfiguration(
+            name='world',
+            value='map'
+        ),
+        SetLaunchConfiguration(
+            name='map_file',
+            value='curve_track.sdf'
+        )
+        ], 
+        scoped=False,
+        condition=IfCondition(
+            EqualsSubstitution(LaunchConfiguration('event'), "curve")
+            )
+    )
+
+    set_serpentine = GroupAction([
+        SetLaunchConfiguration(
+             name='x',
+             value='0.0'
+        ),
+        SetLaunchConfiguration(
+            name='y',
+            value='0.0'
+        ),
+        SetLaunchConfiguration(
+             name='z',
+             value='0.0'
+        ),
+        SetLaunchConfiguration(
+            name='R',
+            value='0.0'
+        ),
+        SetLaunchConfiguration(
+             name='P',
+             value='0.0'
+        ),
+        SetLaunchConfiguration(
+            name='Y',
+            value='0.0'
+        ),
+        SetLaunchConfiguration(
+            name='world',
+            value='map'
+        ),
+        SetLaunchConfiguration(
+            name='map_file',
+            value='serpentine_track.sdf'
+        )
+        ], 
+        scoped=False,
+        condition=IfCondition(
+            EqualsSubstitution(LaunchConfiguration('event'), "serpentine")
+            )
+    )
+
     set_gz_args = SetLaunchConfiguration(
         name='gz_args',
         value=[LaunchConfiguration('map_file'), ' ',
@@ -304,6 +384,8 @@ def generate_launch_description():
         set_skidpad,
         set_autocross,
         set_trackdrive,
+        set_curve,
+        set_serpentine,
         set_gz_args,
         
         ros_gz_sim,

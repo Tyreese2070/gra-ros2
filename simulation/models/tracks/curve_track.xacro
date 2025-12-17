@@ -1,0 +1,83 @@
+<?xml version="1.0" ?>
+<sdf version='1.7' xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <world name='map'>
+
+      <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics">
+      </plugin>
+      <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster">
+      </plugin>
+      <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+        <render_engine>ogre2</render_engine>
+      </plugin>
+      <plugin
+        filename="gz-sim-user-commands-system"
+        name="gz::sim::systems::UserCommands">
+      </plugin>
+
+	  <xacro:include filename="$(find simulation)/models/world/physics.xacro"/>
+    <xacro:physics_tags/>
+    
+    <include>
+      <uri>model://simulation/models/world/sun</uri>
+    </include>
+
+    <include>
+      <uri>model://simulation/models/world/ground_plane</uri>
+    </include>
+
+    <xacro:include filename="$(find simulation)/models/cones/cone.xacro"/>
+
+    <model name='cones'>
+      <!-- Simple S-curve track: Blue cones on LEFT (positive y), Yellow cones on RIGHT (negative y) -->
+      <!-- Track width ~3m, cone spacing ~4m along track -->
+      
+      <!-- Straight start section -->
+      <xacro:cone name="blue_1" type="blue" pose="-20 1.5 0.15 0 0 0"/>
+      <xacro:cone name="blue_2" type="blue" pose="-16 1.5 0.15 0 0 0"/>
+      <xacro:cone name="blue_3" type="blue" pose="-12 1.5 0.15 0 0 0"/>
+      <xacro:cone name="blue_4" type="blue" pose="-8 1.5 0.15 0 0 0"/>
+      <xacro:cone name="blue_5" type="blue" pose="-4 1.5 0.15 0 0 0"/>
+      <xacro:cone name="blue_6" type="blue" pose="0 1.5 0.15 0 0 0"/>
+      
+      <xacro:cone name="yellow_1" type="yellow" pose="-20 -1.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_2" type="yellow" pose="-16 -1.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_3" type="yellow" pose="-12 -1.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_4" type="yellow" pose="-8 -1.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_5" type="yellow" pose="-4 -1.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_6" type="yellow" pose="0 -1.5 0.15 0 0 0"/>
+      
+      <!-- Gentle curve LEFT (blue moves outward to higher y) -->
+      <xacro:cone name="blue_7" type="blue" pose="4 2.0 0.15 0 0 0"/>
+      <xacro:cone name="blue_8" type="blue" pose="8 3.0 0.15 0 0 0"/>
+      <xacro:cone name="blue_9" type="blue" pose="12 4.5 0.15 0 0 0"/>
+      <xacro:cone name="blue_10" type="blue" pose="16 6.0 0.15 0 0 0"/>
+      
+      <xacro:cone name="yellow_7" type="yellow" pose="4 -1.0 0.15 0 0 0"/>
+      <xacro:cone name="yellow_8" type="yellow" pose="8 0.0 0.15 0 0 0"/>
+      <xacro:cone name="yellow_9" type="yellow" pose="12 1.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_10" type="yellow" pose="16 3.0 0.15 0 0 0"/>
+      
+      <!-- Straight section at new heading -->
+      <xacro:cone name="blue_11" type="blue" pose="20 7.5 0.15 0 0 0"/>
+      <xacro:cone name="blue_12" type="blue" pose="24 9.0 0.15 0 0 0"/>
+      <xacro:cone name="blue_13" type="blue" pose="28 10.5 0.15 0 0 0"/>
+      
+      <xacro:cone name="yellow_11" type="yellow" pose="20 4.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_12" type="yellow" pose="24 6.0 0.15 0 0 0"/>
+      <xacro:cone name="yellow_13" type="yellow" pose="28 7.5 0.15 0 0 0"/>
+      
+      <!-- Start/Finish large orange cones -->
+      <xacro:cone name="large_orange_1" type="large_orange" pose="-22 1.5 0.033 0 0 0"/>
+      <xacro:cone name="large_orange_2" type="large_orange" pose="-22 -1.5 0.033 0 0 0"/>
+
+      <plugin name="gz::sim::systems::PosePublisher" filename="gz-sim-pose-publisher-system">
+          <use_pose_vector_msg>true</use_pose_vector_msg>
+          <publish_model_pose>true</publish_model_pose>
+          <publish_nested_model_pose>true</publish_nested_model_pose>
+          <publish_link_pose>false</publish_link_pose>
+      </plugin>
+
+    </model>
+
+  </world>
+</sdf>

@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot name="ads_dv" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <link name="base_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0.75"/>
+      <geometry>
+        <mesh filename="package://simulation/models/vehicle/ads-dv.stl" scale="1 1 1"/>
+      </geometry>
+      <material name="grey">
+        <color rgba="0.5 0.5 0.5 1.0"/>
+      </material>
+    </visual>
+  </link>
+</robot>

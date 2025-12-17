@@ -1,0 +1,116 @@
+<?xml version="1.0" ?>
+<sdf version='1.7' xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <world name='map'>
+
+    <xacro:include filename="$(find simulation)/models/world/physics.xacro"/>
+    <xacro:physics_tags/>
+    
+    <include>
+      <uri>model://simulation/models/world/sun</uri>
+    </include>
+
+    <include>
+      <uri>model://simulation/models/world/ground_plane</uri>
+    </include>
+
+    <xacro:include filename="$(find simulation)/models/cones/cone.xacro"/>
+
+    <model name="cones">
+      <!-- Serpentine (S-curve) track: Blue cones on LEFT, Yellow cones on RIGHT -->
+      <!-- Track width ~3m, multiple alternating curves -->
+      
+      <!-- ============================================ -->
+      <!-- SECTION 1: Initial straight (car starts at origin facing +X) -->
+      <!-- ============================================ -->
+      <xacro:cone name="blue_1" type="blue" pose="3 1.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_1" type="yellow" pose="3 -1.5 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_2" type="blue" pose="6 1.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_2" type="yellow" pose="6 -1.5 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_3" type="blue" pose="9 1.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_3" type="yellow" pose="9 -1.5 0.15 0 0 0"/>
+
+      <!-- ============================================ -->
+      <!-- SECTION 2: First curve - LEFT turn -->
+      <!-- Blue stays outside (higher Y), Yellow inside -->
+      <!-- ============================================ -->
+      <xacro:cone name="blue_4" type="blue" pose="12 2.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_4" type="yellow" pose="12 -0.5 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_5" type="blue" pose="15 4.0 0.15 0 0 0"/>
+      <xacro:cone name="yellow_5" type="yellow" pose="15 1.0 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_6" type="blue" pose="18 5.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_6" type="yellow" pose="18 2.5 0.15 0 0 0"/>
+
+      <!-- ============================================ -->
+      <!-- SECTION 3: Short straight at ~30 deg angle -->
+      <!-- ============================================ -->
+      <xacro:cone name="blue_7" type="blue" pose="21 6.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_7" type="yellow" pose="21 3.5 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_8" type="blue" pose="24 7.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_8" type="yellow" pose="24 4.5 0.15 0 0 0"/>
+
+      <!-- ============================================ -->
+      <!-- SECTION 4: Second curve - RIGHT turn (back toward horizontal) -->
+      <!-- Blue inside (lower increase in Y), Yellow outside -->
+      <!-- ============================================ -->
+      <xacro:cone name="blue_9" type="blue" pose="27 7.8 0.15 0 0 0"/>
+      <xacro:cone name="yellow_9" type="yellow" pose="27 4.8 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_10" type="blue" pose="30 7.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_10" type="yellow" pose="30 4.5 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_11" type="blue" pose="33 6.8 0.15 0 0 0"/>
+      <xacro:cone name="yellow_11" type="yellow" pose="33 3.8 0.15 0 0 0"/>
+
+      <!-- ============================================ -->
+      <!-- SECTION 5: Straight heading slightly down -->
+      <!-- ============================================ -->
+      <xacro:cone name="blue_12" type="blue" pose="36 6.0 0.15 0 0 0"/>
+      <xacro:cone name="yellow_12" type="yellow" pose="36 3.0 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_13" type="blue" pose="39 5.2 0.15 0 0 0"/>
+      <xacro:cone name="yellow_13" type="yellow" pose="39 2.2 0.15 0 0 0"/>
+
+      <!-- ============================================ -->
+      <!-- SECTION 6: Third curve - LEFT turn again -->
+      <!-- ============================================ -->
+      <xacro:cone name="blue_14" type="blue" pose="42 5.0 0.15 0 0 0"/>
+      <xacro:cone name="yellow_14" type="yellow" pose="42 2.0 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_15" type="blue" pose="45 5.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_15" type="yellow" pose="45 2.5 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_16" type="blue" pose="48 6.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_16" type="yellow" pose="48 3.5 0.15 0 0 0"/>
+
+      <!-- ============================================ -->
+      <!-- SECTION 7: Final straight -->
+      <!-- ============================================ -->
+      <xacro:cone name="blue_17" type="blue" pose="51 7.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_17" type="yellow" pose="51 4.5 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_18" type="blue" pose="54 8.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_18" type="yellow" pose="54 5.5 0.15 0 0 0"/>
+      
+      <xacro:cone name="blue_19" type="blue" pose="57 9.5 0.15 0 0 0"/>
+      <xacro:cone name="yellow_19" type="yellow" pose="57 6.5 0.15 0 0 0"/>
+
+      <!-- Start/Finish large orange cones -->
+      <xacro:cone name="large_orange_1" type="large_orange" pose="1 1.5 0.033 0 0 0"/>
+      <xacro:cone name="large_orange_2" type="large_orange" pose="1 -1.5 0.033 0 0 0"/>
+
+      <plugin name="gz::sim::systems::PosePublisher" filename="gz-sim-pose-publisher-system">
+          <use_pose_vector_msg>true</use_pose_vector_msg>
+          <publish_model_pose>true</publish_model_pose>
+          <publish_nested_model_pose>true</publish_nested_model_pose>
+          <publish_link_pose>false</publish_link_pose>
+      </plugin>
+
+    </model>
+
+  </world>
+</sdf>

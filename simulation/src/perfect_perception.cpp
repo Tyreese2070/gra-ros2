@@ -53,7 +53,10 @@ private:
     geometry_msgs::msg::TransformStamped tf_cam_to_map;
     try {
       tf_cam_to_map = tf_buffer_.lookupTransform(
-        "map", msg->header.frame_id, msg->header.stamp, rclcpp::Duration::from_seconds(0.1));
+        "map",
+        msg->header.frame_id,
+        rclcpp::Time(msg->header.stamp),
+        rclcpp::Duration::from_seconds(0.5));
     } catch (const tf2::TransformException &ex) {
       RCLCPP_WARN(this->get_logger(), "Could not transform %s to map: %s", msg->header.frame_id.c_str(), ex.what());
       return;
