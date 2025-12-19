@@ -26,6 +26,7 @@ setup(
         'console_scripts': [
             'perception_bridge_node = ads_perception_bridge.perception_bridge_node:main',
             'logical_camera_to_marker = ads_perception_bridge.logical_camera_to_marker:main',
+            'lidar_cone_detector = ads_perception_bridge.lidar_cone_detector:main',
         ],
     },
 )
